@@ -1,11 +1,14 @@
 # Dud
 
-> This is a fork of <https://github.com/kevin-hanselman/dud>. I have had it
-> added the following experimental features:
+> This is a fork of <https://github.com/kevin-hanselman/dud>. It adds the
+> following experimental features:
 >
-> 1. Multiple named remotes
-> 2. Data registries - Git repos storing only stage files and remote
->    specifications from which other projects can `dud import` artifacts.
+> 1. Multiple named remotes for `dud push`, `dud fetch`, and `dud pull`
+> 2. A configurable location for the rclone config file, so that several projects
+>    can share it
+>
+> Upstream releases don't include these features. To use them, [build this
+> fork](https://github.com/mbojan/dud) from source with `make install`.
 
 [![Build status](https://github.com/kevin-hanselman/dud/workflows/build/badge.svg)](https://github.com/kevin-hanselman/dud/actions?query=workflow%3Abuild)
 [![Go report card](https://goreportcard.com/badge/github.com/kevin-hanselman/dud)](https://goreportcard.com/report/github.com/kevin-hanselman/dud)

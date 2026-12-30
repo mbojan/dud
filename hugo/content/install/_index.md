@@ -20,11 +20,18 @@ advance!
 ### rclone
 
 Dud uses [rclone](https://rclone.org) to interact with remote storage. Rclone is
-required for the `push` and `fetch` commands. Visit https://rclone.org for more
-information and installation instructions.
+required for the `push`, `fetch`, and `pull` commands. Visit https://rclone.org
+for more information and installation instructions.
 
 
 ## Installing Dud from a release
+
+{{< hint info >}}
+These are releases of the original Dud project. They don't include the features
+added in this fork: named remotes and the `rclone_config` setting, both described
+in [Remotes]({{< ref "remotes.md" >}}). To use those, [build Dud from
+source](#building-dud-from-source).
+{{< /hint >}}
 
 Dud releases are [published on
 Github](https://github.com/kevin-hanselman/dud/releases). Select a release that
@@ -51,7 +58,8 @@ You will need the following software packages:
 
 First, clone the Dud code repository:
 
-    git clone https://github.com/kevin-hanselman/dud
+    git clone https://github.com/mbojan/dud
+    cd dud
 
 Now use Make to build the Dud executable and install it in your Go binaries
 directory.

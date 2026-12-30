@@ -275,7 +275,7 @@ To tell Dud about our new "remote", we'll edit Dud's configuration file, `.dud/c
     # For more info, see the rclone docs:
     # https://rclone.org/docs/#syntax-of-remote-paths
 
-Dud again gives us some pointers on configuring a remote cache: we need to point Dud at a [path format described in the rclone documentation](https://rclone.org/docs/#syntax-of-remote-paths). Since we only need one remote for now, we'll take the shortcut mentioned in the comments and set `remote` directly to the rclone path (we'll come back to named remotes [below](#using-multiple-remotes)). We can accomplish this any number of ways, but we'll use the opportunity to explore more of Dud's CLI. `dud config` allows programmatic access to Dud's config file. Let's use it to set our `remote`:
+Dud again gives us some pointers on configuring a remote cache: we need to point Dud at a [path format described in the rclone documentation](https://rclone.org/docs/#syntax-of-remote-paths). Since we only need one remote for now, we'll take the shortcut mentioned in the comments and set `remote` directly to the rclone path (named remotes are covered in [Remotes]({{< ref "remotes.md" >}})). We can accomplish this any number of ways, but we'll use the opportunity to explore more of Dud's CLI. `dud config` allows programmatic access to Dud's config file. Let's use it to set our `remote`:
 
     $ dud config set remote fake_remote:/tmp/dud/cache
 This command sets the `remote` key in the Dud config to the value `fake_remote:/tmp/dud/cache`. This value tells Dud and rclone that we're communicating with the remote named `fake_remote`, and the base directory of our remote cache will be `/tmp/dud/cache`. (As mentioned in the rclone documentation, including a leading forward slash in the remote path is not  recommended in most cases. It's required here because the remote is an absolute path on our local filesystem.)
@@ -332,40 +332,14 @@ Sure enough, rclone reports that `.dud/cache` and `/tmp/dud/cache` are identical
 
 `dud fetch` is the inverse of `dud push`; it looks up artifacts the same way `push` does (from stage files), but it copies _from_ the remote cache _to_ the local cache.
 
-#### Using multiple remotes
+#### More on remotes
 
-A project isn't limited to one remote cache. You might keep an S3 bucket for collaborators and a mirror on a local NAS, for instance. Declare each one under the `remotes` map and name the default with `remote`:
+A project can have more than one remote cache, such as a cloud bucket for collaborators and a mirror on a local server. You give each one a name, choose a default, and pick another when you need it:
 
-```yaml
-# .dud/config.yaml
-remotes:
-  s3: s3:dud-cache
-  nas: nas:/srv/dud/cache
-remote: s3
-```
+    $ dud config set remotes.nas nas:/srv/dud/cache
+    $ dud push nas
 
-`dud config set remotes.nas nas:/srv/dud/cache` adds or updates a single entry without touching the others. The `remotes` map can also live in your user-level config so the same names work across all your projects; project entries override user entries with the same name. Remote names are case-insensitive and may not contain dots.
-
-`dud push`, `dud fetch` and `dud pull` use the default remote unless told otherwise. To target another, either pass its name as the first argument or use the `--remote`/`-r` flag:
-
-    $ dud push nas                    # every stage, to 'nas'
-    $ dud push nas extract_cifar.yaml # one stage (and its upstream), to 'nas'
-    $ dud pull --remote nas
-
-The positional form only kicks in when the first argument is the name of a configured remote; otherwise it's treated as a stage file, exactly as before. Use the flag when a stage file happens to share a name with a remote. A name given via the flag that isn't declared under `remotes` is an error rather than being handed to rclone as a path.
-
-#### Using a globally-configured rclone remote
-
-The walkthrough above stores the rclone configuration inside the project at `.dud/rclone.conf`. That's convenient for the demo, but for real remotes it often isn't what you want -- rclone configs typically hold tokens and credentials that shouldn't be committed to a repository, and duplicating them per-project is tedious.
-
-Dud can instead point rclone at any config path via the `rclone_config` key. Set it in the project config (`.dud/config.yaml`) or, more commonly, in the user-level config at `$XDG_CONFIG_HOME/dud/config.yaml` so every project on your machine picks it up:
-
-```yaml
-# ~/.config/dud/config.yaml
-rclone_config: ~/.config/rclone/rclone.conf
-```
-
-With `rclone_config` set, any remote name you set as `remote:` is resolved against that shared config -- so you can `rclone config` once, keep credentials outside every project, and reuse the same remotes across all your Dud projects. Setting `rclone_config: ""` explicitly lets rclone use its own default resolution (`RCLONE_CONFIG` env var, then the platform default). If `rclone_config` is unset and `.dud/rclone.conf` exists, Dud uses the project-local file for backward compatibility.
+Dud can also use an rclone config stored outside the project, which lets you share one config between projects and keep credentials out of source control. See [Remotes]({{< ref "remotes.md" >}}) for both.
 
 ### Versioning our code with Git
 
