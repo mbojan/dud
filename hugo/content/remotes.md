@@ -36,7 +36,9 @@ In `s3: s3:dud-cache`, the first `s3` is the name you use with Dud. The rest,
 `s3:dud-cache`, is an [rclone remote
 path](https://rclone.org/docs/#syntax-of-remote-paths): the remote called `s3`
 in the rclone config, and the bucket `dud-cache` in it. The two names don't have
-to match.
+to match. If you share the project with others, the rclone name matters to them
+too; see [Do we need the same remote names in
+rclone?]({{< ref "use_cases.md#do-we-need-the-same-remote-names-in-rclone" >}})
 
 ## Setting up a remote
 
@@ -91,6 +93,9 @@ A name given with the flag must be declared under `remotes`:
     Error: unknown remote 'nsa'; add it under 'remotes' in the config
 
 Remote names are case-insensitive and may not contain dots.
+
+For a complete example with a backup remote, see [A main remote and
+a mirror]({{< ref "use_cases.md#a-main-remote-and-a-mirror" >}}).
 
 ### Using an rclone path directly
 
@@ -157,10 +162,10 @@ name, the project's entry is used.
 
 You can edit these files by hand or use `dud config`:
 
-    $ dud config set remotes.nas nas:/srv/dud/cache    # add or change one remote
-    $ dud config get remotes.nas                       # print one remote
-    $ dud config set --user remote nas                 # change the user file
-    $ dud config path --user                           # print the file's location
+    $ dud config set remotes.nas nas:/srv/dud/cache  # add or change a remote
+    $ dud config get remotes.nas                     # print one remote
+    $ dud config set --user remote nas               # change the user file
+    $ dud config path --user                         # print its location
 
 `dud config get` prints the combined setting from both files. `dud config set`
 changes the project file unless you pass `--user`. It rewrites the whole file,

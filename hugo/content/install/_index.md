@@ -44,7 +44,7 @@ the `dud` executable to somewhere in your `$PATH`. The following shell command
 accomplishes these steps for a given release asset URL, copying the `dud`
 executable to the user's default Go binary path, `~/go/bin`.
 
-    curl -fL 'https://github.com/kevin-hanselman/dud/releases/COPY_URL_FROM_GITHUB.tar.gz' \
+    curl -fL 'COPY_URL_FROM_GITHUB.tar.gz' \
         | tar -C ~/go/bin -zxvf - dud
 
 
